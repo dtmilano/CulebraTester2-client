@@ -19,6 +19,7 @@ Method | HTTP request | Description
 [**object_store_list_get**](DefaultApi.md#object_store_list_get) | **GET** /objectStore/list | Lists the objects in store.
 [**object_store_remove_get**](DefaultApi.md#object_store_remove_get) | **GET** /objectStore/remove | Removes an object.
 [**target_context_start_activity_get**](DefaultApi.md#target_context_start_activity_get) | **GET** /targetContext/startActivity | Starts an Activity.
+[**target_context_start_activity_post**](DefaultApi.md#target_context_start_activity_post) | **POST** /targetContext/startActivity | Starts an Activity from a full Intent description.
 [**ui_device_clear_last_traversed_text_get**](DefaultApi.md#ui_device_clear_last_traversed_text_get) | **GET** /uiDevice/clearLastTraversedText | Clears the text from the last UI traversal event.
 [**ui_device_click_get**](DefaultApi.md#ui_device_click_get) | **GET** /uiDevice/click | Clicks at the specified location.
 [**ui_device_click_post**](DefaultApi.md#ui_device_click_post) | **POST** /uiDevice/click | Clicks at the specified locations.
@@ -789,6 +790,54 @@ No authorization required
 
  - **Content-Type**: Not defined
  - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **target_context_start_activity_post**
+> StatusResponse target_context_start_activity_post(body)
+
+Starts an Activity from a full Intent description.
+
+Starts an Activity from a full Intent description: action, data, categories, flags and typed extras, which the GET form cannot carry. `cls` may be relative to `pkg` (`.MainActivity`), as in `am start -n`. `FLAG_ACTIVITY_NEW_TASK` is always added, because the Intent is started from a non-Activity context. Each extra names its `type` explicitly, because JSON cannot tell an int from a long or a float from a double; its `value` is a string parsed according to that type, like `am start --ez/--es/--ei/--el/--ef/--ed`.
+
+### Example
+```python
+from __future__ import print_function
+import time
+import culebratester_client
+from culebratester_client.rest import ApiException
+from pprint import pprint
+
+# create an instance of the API class
+api_instance = culebratester_client.DefaultApi()
+body = culebratester_client.StartActivityBody() # StartActivityBody | The Intent to start
+
+try:
+    # Starts an Activity from a full Intent description.
+    api_response = api_instance.target_context_start_activity_post(body)
+    pprint(api_response)
+except ApiException as e:
+    print("Exception when calling DefaultApi->target_context_start_activity_post: %s\n" % e)
+```
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **body** | [**StartActivityBody**](StartActivityBody.md)| The Intent to start | 
+
+### Return type
+
+[**StatusResponse**](StatusResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json, text/plain
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
